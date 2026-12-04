@@ -71,12 +71,12 @@ def make_coords(x_step: int, y_step: int, x_len: int, y_len: int) -> Coords:
 
 
 if __name__ == "__main__":
-    windows: list[RootWindow | SubWindow] = []
+    windows: list[Window] = []
     coords = make_coords(200, 200, 3, 3)
     rd.shuffle(coords)
     times = 0
 
-    def add(w: RootWindow | SubWindow) -> None:
+    def add(w: Window) -> None:
         global times
         times += 1
         if isinstance(w, RootWindow):
