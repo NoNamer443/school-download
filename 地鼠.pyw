@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter.messagebox import showinfo
-from typing import Self
 from collections.abc import Callable
 import random as rd
 
