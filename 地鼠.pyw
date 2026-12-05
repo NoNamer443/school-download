@@ -32,7 +32,7 @@ class Viewer:
     TEXT = f"This is Tcl/Tk {tk.TkVersion}\nThis should be a cedilla: \xe7"
 
     def __init__(
-        self, /, master: Window, on_close: Callable[[Window], object] = lambda _: None
+        self, /, master: Window, on_close: OnCloseFunc = lambda _: None
     ) -> None:
         self.__master = master
         self.__label = tk.Label(master, text=self.TEXT)
