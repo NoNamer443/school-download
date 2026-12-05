@@ -28,6 +28,7 @@ class Viewer:
         "__quit_button",
         "__string_var",
         "__on_close",
+        "__weakref__",
     )
     TEXT = f"This is Tcl/Tk {tk.TkVersion}\nThis should be a cedilla: \xe7"
 
