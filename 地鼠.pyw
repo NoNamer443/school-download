@@ -83,7 +83,11 @@ if __name__ == "__main__":
             showinfo("已关闭所有窗口", f"你花了{times}次关闭所有窗口")
 
     for x, y in coords:
-        window = SubWindow(rd.choice(windows), on_close=add) if windows else RootWindow(on_close=add)
+        window = (
+            SubWindow(rd.choice(windows), on_close=add)
+            if windows
+            else RootWindow(on_close=add)
+        )
         window.geometry(f"+{x}+{y}")
         windows.append(window)
 
