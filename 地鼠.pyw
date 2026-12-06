@@ -9,15 +9,15 @@ type Coords = list[tuple[int, int]]
 
 
 class RootWindow(tk.Tk):
-    def __init__(self, /, on_close: OnCloseFunc) -> None:
+    def __init__(self, /, *, on_close: OnCloseFunc) -> None:
         super().__init__()
-        self.viewer = Viewer(self, on_close)
+        self.viewer = Viewer(self, on_close=on_close)
 
 
 class SubWindow(tk.Toplevel):
-    def __init__(self, /, master: Window, on_close: OnCloseFunc) -> None:
+    def __init__(self, /, master: Window, *, on_close: OnCloseFunc) -> None:
         super().__init__(master)
-        self.viewer = Viewer(self, on_close)
+        self.viewer = Viewer(self, on_close=on_close)
 
 
 class Viewer:
@@ -33,7 +33,7 @@ class Viewer:
     TEXT = f"This is Tcl/Tk {tk.TkVersion}\nThis should be a cedilla: \xe7"
 
     def __init__(
-        self, /, master: Window, on_close: OnCloseFunc = lambda _: None
+        self, /, master: Window, *, on_close: OnCloseFunc = lambda _: None
     ) -> None:
         self.__master = master
         self.__label = tk.Label(master, text=self.TEXT)
@@ -83,7 +83,7 @@ if __name__ == "__main__":
             showinfo("已关闭所有窗口", f"你花了{times}次关闭所有窗口")
 
     for x, y in coords:
-        window = SubWindow(rd.choice(windows), add) if windows else RootWindow(add)
+        window = SubWindow(rd.choice(windows), on_close=add) if windows else RootWindow(on_close=add)
         window.geometry(f"+{x}+{y}")
         windows.append(window)
 
