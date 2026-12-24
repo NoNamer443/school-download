@@ -15,6 +15,7 @@ app = typer.Typer()
 def write_err_log(obj: Json) -> None:
     with open(datetime.now().strftime("err_%Y-%m-%d_%H-%M-%S-%f.log"), "w", encoding="UTF-8", newline="\n") as f:
         json.dump(obj, f)
+        f.write("\n")
 
 
 @app.command()
