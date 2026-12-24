@@ -10,11 +10,6 @@ from typing import cast
 type Json = dict[str, Json] | list[Json] | str | int | float | None
 URL = "https://nonamer443.github.io/school-download/"
 app = typer.Typer()
-REPLACE = str.maketrans({
-    "/": "_",
-    "\\": "_",
-    ":": "_"
-})
 
 
 def write_err_log(obj: Json) -> None:
