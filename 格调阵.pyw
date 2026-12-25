@@ -39,7 +39,7 @@ if __name__ == "__main__":
             root.destroy()
 
 
-    for i, j in ((300, 10), (300, 310), (300, 610), (50, 610), (600, 610)):
+    for i, j in ((210, 10), (210, 210), (10, 410), (210, 410), (410, 410)):
         window = SubWindow(root)
         window.set_on_close(sub)
         window.geometry(f"+{i}+{j}")
