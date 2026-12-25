@@ -4,7 +4,7 @@ from typing import Self
 
 
 class SubWindow(tk.Toplevel):
-    def __init__(self, /, master, **kw) -> None:
+    def __init__(self, /, master: tk.Misc, **kw) -> None:
         super().__init__(master, **kw)
         self.__on_close: Callable[[Self], object] = lambda _: None
         self.__label1 = tk.Label(self, text=f"This is Tcl/Tk {tk.TkVersion}\nThis should be a cedilla: \xe7")
